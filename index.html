@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 2nd Birthday Jivu ♥️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-1: #fff1f7;
+      --bg-2: #fff7e6;
+      --bg-3: #eaf7ff;
+      --accent: #ec4d8a;
+      --accent-soft: #ff9ebb;
+      --text-dark: #4c2d3e;
+      --text-muted: #7a586b;
+      --card-bg: rgba(255, 255, 255, 0.9);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Quicksand", system-ui, -apple-system, sans-serif;
+      color: var(--text-dark);
+      background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 50%, var(--bg-3) 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    /* Soft nursery polka-dot overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(rgba(255, 158, 187, 0.25) 2px, transparent 2px),
+        radial-gradient(rgba(162, 210, 255, 0.28) 2px, transparent 2px);
+      background-size: 46px 46px;
+      background-position: 0 0, 23px 23px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Floating background hearts, balloons & baby animals */
+    .hearts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -45px;
+      font-size: 1.3rem;
+      opacity: 0.45;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(-6deg) scale(0.9);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.55;
+      }
+      100% {
+        transform: translateY(-112vh) rotate(18deg) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    /* Cute pastel bunting garland */
+    .bunting {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .flag {
+      width: 18px;
+      height: 20px;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-radius: 2px;
+      opacity: 0.9;
+    }
+
+    .flag:nth-child(5n + 1) { background: #ff9ebb; }
+    .flag:nth-child(5n + 2) { background: #ffd97d; }
+    .flag:nth-child(5n + 3) { background: #a2d2ff; }
+    .flag:nth-child(5n + 4) { background: #b5ead7; }
+    .flag:nth-child(5n + 5) { background: #cdb4db; }
+
+    /* Baby Animal Parade (Elephant, Puppy, Cow, Pigeon) */
+    .animal-parade {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 10px;
+      margin: 14px auto 18px;
+      flex-wrap: wrap;
+    }
+
+    .animal-buddy {
+      width: 64px;
+      height: 64px;
+      cursor: pointer;
+      user-select: none;
+      filter: drop-shadow(0 6px 10px rgba(76, 45, 62, 0.1));
+      animation: babyBob 2.6s ease-in-out infinite;
+      transition: transform 0.2s ease;
+    }
+
+    .animal-buddy:nth-child(2) { animation-delay: 0.35s; }
+    .animal-buddy:nth-child(3) { animation-delay: 0.7s; }
+    .animal-buddy:nth-child(4) { animation-delay: 1.05s; }
+
+    .animal-buddy:hover {
+      transform: scale(1.15) translateY(-4px);
+    }
+
+    .animal-buddy.hop {
+      animation: happyHop 0.45s ease;
+    }
+
+    @keyframes babyBob {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-6px) rotate(2deg); }
+    }
+
+    @keyframes happyHop {
+      0%, 100% { transform: translateY(0) scale(1); }
+      45% { transform: translateY(-18px) scale(1.18); }
+    }
+
+    /* Screen 1: Gift box */
+    #giftScreen {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border: 3px dashed #ffc2d4;
+      border-radius: 34px;
+      padding: 36px 28px 40px;
+      max-width: 440px;
+      width: 100%;
+      box-shadow: 0 20px 50px rgba(236, 77, 138, 0.14);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    #giftScreen.hide {
+      opacity: 0;
+      transform: scale(0.92);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-family: "Fredoka", sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      color: var(--accent);
+      background: #fff0f6;
+      border: 2px solid #ffd4e5;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    #giftScreen h1 {
+      font-family: "Fredoka", cursive, sans-serif;
+      font-size: 2.35rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+      line-height: 1.15;
+    }
+
+    #giftScreen p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin-bottom: 22px;
+    }
+
+    /* Keeps the card height steady when the present runs away */
+    .gift-slot {
+      height: 156px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .gift-slot-note {
+      display: none;
+      font-family: "Fredoka", sans-serif;
+      font-size: 0.95rem;
+      color: #c28aa1;
+      background: #fff6fa;
+      border: 2px dashed #ffd4e5;
+      padding: 12px 18px;
+      border-radius: 999px;
+    }
+
+    .gift-slot.empty .gift-slot-note {
+      display: inline-block;
+    }
+
+    .gift-btn {
+      position: relative;
+      background: linear-gradient(145deg, #ffffff, #fff2f8);
+      border: 4px solid #ffc2d4;
+      width: 148px;
+      height: 148px;
+      border-radius: 50%;
+      font-size: 4.6rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 30px rgba(236, 77, 138, 0.22);
+      animation: wiggle 2.2s ease-in-out infinite;
+      transition:
+        left 0.36s cubic-bezier(0.34, 1.56, 0.64, 1),
+        top 0.36s cubic-bezier(0.34, 1.56, 0.64, 1),
+        transform 0.25s ease,
+        opacity 0.45s ease,
+        box-shadow 0.25s ease;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    .gift-btn.dodging {
+      position: fixed;
+      z-index: 60;
+      width: 126px;
+      height: 126px;
+      font-size: 3.9rem;
+    }
+
+    .gift-btn.ready {
+      border-color: #ffd97d;
+      box-shadow: 0 0 0 8px rgba(255, 217, 125, 0.35), 0 14px 34px rgba(236, 77, 138, 0.3);
+    }
+
+    .gift-btn.hide {
+      opacity: 0;
+      transform: scale(0.7);
+      pointer-events: none;
+    }
+
+    .gift-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 16px 36px rgba(236, 77, 138, 0.32);
+    }
+
+    .gift-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Floating speech bubble above the runaway gift */
+    .tease-bubble {
+      position: absolute;
+      bottom: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%) scale(0.85);
+      background: #ffffff;
+      color: var(--accent);
+      border: 2px solid #ffc2d4;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-family: "Fredoka", sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      white-space: nowrap;
+      box-shadow: 0 8px 18px rgba(236, 77, 138, 0.16);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .tease-bubble.show {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+
+    .tap-hint {
+      display: block;
+      margin-top: 18px;
+      font-family: "Fredoka", sans-serif;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--accent);
+      animation: pulse 1.6s ease-in-out infinite;
+      min-height: 1.4em;
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      15% { transform: rotate(-7deg) scale(1.04); }
+      30% { transform: rotate(7deg) scale(1.04); }
+      45% { transform: rotate(-4deg) scale(1.02); }
+      60% { transform: rotate(4deg) scale(1.02); }
+      75% { transform: rotate(0deg) scale(1); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.65; }
+      50% { opacity: 1; }
+    }
+
+    /* Screen 2: Wishes + Collage */
+    #surpriseScreen {
+      display: none;
+      position: relative;
+      z-index: 2;
+      max-width: 980px;
+      width: 100%;
+      margin: 24px auto;
+      text-align: center;
+      animation: fadeSlideIn 0.8s ease forwards;
+    }
+
+    #surpriseScreen.show {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .wish-header {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border: 3px dashed #ffc2d4;
+      border-radius: 32px;
+      padding: 26px 24px 30px;
+      margin-bottom: 34px;
+      box-shadow: 0 16px 40px rgba(236, 77, 138, 0.12);
+    }
+
+    .age-badge {
+      display: inline-block;
+      font-family: "Fredoka", sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #8a4f7d;
+      background: linear-gradient(90deg, #ffe5ec, #fff3c4, #dff2ff);
+      padding: 6px 18px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 12px rgba(236, 77, 138, 0.1);
+    }
+
+    .wish-header h1 {
+      font-family: "Fredoka", cursive, sans-serif;
+      font-size: clamp(2.1rem, 5.5vw, 3.4rem);
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .wish-message {
+      max-width: 620px;
+      margin: 0 auto 18px;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: var(--text-muted);
+    }
+
+    .controls {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .pill-btn {
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-family: "Fredoka", sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 10px 20px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(236, 77, 138, 0.25);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .pill-btn.secondary {
+      background: #fff;
+      color: var(--accent);
+      border: 2px solid #ffc2d4;
+      box-shadow: none;
+    }
+
+    .pill-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    /* 3-column Polaroid grid on desktop -> each row is [Image] [Image] [Video] */
+    .collage {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+      padding: 10px 6px 44px;
+    }
+
+    .polaroid {
+      position: relative;
+      background: #fff;
+      padding: 14px 14px 20px;
+      border-radius: 16px;
+      box-shadow: 0 14px 28px rgba(76, 45, 62, 0.11);
+      transform: rotate(var(--tilt, 0deg));
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      opacity: 0;
+      animation: popIn 0.55s ease forwards;
+      animation-delay: var(--delay, 0s);
+    }
+
+    .polaroid.is-image {
+      cursor: pointer;
+    }
+
+    /* Pastel baby-colored tape accents */
+    .polaroid::before {
+      content: "";
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 72px;
+      height: 22px;
+      background: var(--tape, rgba(255, 182, 206, 0.72));
+      border-radius: 4px;
+      z-index: 2;
+    }
+
+    .polaroid:hover {
+      transform: rotate(0deg) scale(1.03) translateY(-5px);
+      box-shadow: 0 22px 38px rgba(236, 77, 138, 0.18);
+      z-index: 5;
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.92) rotate(var(--tilt, 0deg));
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(var(--tilt, 0deg));
+      }
+    }
+
+    .polaroid img,
+    .polaroid video {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+      background: #ffeef4;
+    }
+
+    .media-badge {
+      position: absolute;
+      top: 22px;
+      right: 22px;
+      background: rgba(76, 45, 62, 0.72);
+      color: #fff;
+      font-family: "Fredoka", sans-serif;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .polaroid-caption {
+      margin-top: 12px;
+      font-family: "Dancing Script", cursive;
+      font-size: 1.45rem;
+      color: var(--text-dark);
+      line-height: 1.3;
+    }
+
+    /* Cute little footer with the baby animals */
+    .baby-footer {
+      background: var(--card-bg);
+      border: 2px dashed #ffc2d4;
+      border-radius: 26px;
+      padding: 20px 18px;
+      margin-bottom: 24px;
+      font-family: "Fredoka", sans-serif;
+      color: var(--accent);
+      font-size: 1.1rem;
+    }
+
+    /* Photo Zoom Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(45, 22, 34, 0.82);
+      backdrop-filter: blur(5px);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-card {
+      background: #fff;
+      padding: 16px 16px 22px;
+      border-radius: 18px;
+      max-width: 90vw;
+      max-height: 88vh;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .lightbox-card img {
+      max-width: 100%;
+      max-height: 70vh;
+      border-radius: 10px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .lightbox-card p {
+      margin-top: 12px;
+      font-family: "Dancing Script", cursive;
+      font-size: 1.65rem;
+      color: var(--text-dark);
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts-bg" id="heartsBg"></div>
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" loop preload="auto"></audio>
+
+  <!-- Screen 1: Gift Box -->
+  <section id="giftScreen">
+    <div class="bunting" aria-hidden="true">
+      <span class="flag"></span><span class="flag"></span><span class="flag"></span>
+      <span class="flag"></span><span class="flag"></span><span class="flag"></span>
+      <span class="flag"></span><span class="flag"></span><span class="flag"></span>
+    </div>
+
+    <span class="eyebrow">🎈 Little Jivu Turns 2 Today! 🎂</span>
+    <h1>For You, Jivu ♥️</h1>
+    <p>Your little animal friends brought a birthday surprise!</p>
+
+    <div class="gift-slot" id="giftSlot">
+      <span class="gift-slot-note">Catch the runaway gift! 🏃‍♀️🎁</span>
+      <button class="gift-btn" id="openGiftBtn" aria-label="Open birthday gift">
+        <span class="tease-bubble" id="teaseBubble"></span>
+        🎁
+      </button>
+    </div>
+
+    <span class="tap-hint" id="tapHint">Tap the present to open! ✨</span>
+
+    <!-- Cute baby elephant, puppy, cow & pigeon -->
+    <div class="animal-parade" data-parade></div>
+  </section>
+
+  <!-- Screen 2: Wishes + 15-Item Photo/Video Collage -->
+  <main id="surpriseScreen">
+    <header class="wish-header">
+      <div class="bunting" aria-hidden="true">
+        <span class="flag"></span><span class="flag"></span><span class="flag"></span>
+        <span class="flag"></span><span class="flag"></span><span class="flag"></span>
+        <span class="flag"></span><span class="flag"></span><span class="flag"></span>
+        <span class="flag"></span><span class="flag"></span><span class="flag"></span>
+      </div>
+
+      <span class="age-badge">🧸 Two Years of Pure Cuteness! 🎈</span>
+      <h1>Happy 2nd Birthday, Jivu ♥️</h1>
+      <p class="wish-message">
+        Wishing our little princess a magical 2nd birthday filled with giggles,
+        cuddles, cake, and endless love! You light up everyone's world every
+        single day! 🎂✨
+      </p>
+
+      <!-- Cute baby elephant, puppy, cow & pigeon (tap them to hop!) -->
+      <div class="animal-parade" data-parade></div>
+
+      <div class="controls">
+        <button class="pill-btn" id="musicToggleBtn">🔊 Pause Music</button>
+        <button class="pill-btn secondary" id="confettiBtn">🎉 More Confetti</button>
+      </div>
+    </header>
+
+    <section class="collage" id="collageGrid"></section>
+
+    <footer class="baby-footer">
+      Happy 2nd Birthday, Sweet Jivu! 🎂🐘🐶🐮🕊️♥️
+    </footer>
+  </main>
+
+  <!-- Photo Zoom Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-card">
+      <img id="lightboxImg" src="" alt="Birthday memory" />
+      <p id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <script>
+    // =====================================================================
+    // 1. AUDIO & MEDIA ITEMS (Your exact captions + 1 cute emoji each)
+    // =====================================================================
+
+    const AUDIO_PATH = "song.mp3";
+
+    const MEDIA_ITEMS = [
+      // Set 1
+      { type: "image", src: "photo1.jpeg", caption: "Excited for happy to you 🎂" },
+      { type: "image", src: "photo2.jpeg", caption: "Daddy's little princess 👑" },
+      { type: "video", src: "video1.mp4", caption: "Ustad Zakir hussain pro max 🥁" },
+
+      // Set 2
+      { type: "image", src: "photo3.jpeg", caption: "Dadi welcomes Jivu home yayy 🎉" },
+      { type: "image", src: "photo4.jpeg", caption: "Mumma and Jivu cutiee 🥰" },
+      { type: "video", src: "video2.mp4", caption: "Aaauch tunnnn!! 😜" },
+
+      // Set 3
+      { type: "image", src: "photo5.jpeg", caption: "I am a cutie and I know it 🎀" },
+      { type: "image", src: "photo6.jpeg", caption: "Love you Dadi and Dadu ♥️" },
+      { type: "video", src: "video3.mp4", caption: "Jivu loves Tata!! 👋" },
+
+      // Set 4
+      { type: "image", src: "photo7.jpeg", caption: "Dadi seeing Jivu for the first time 🥹" },
+      { type: "image", src: "photo8.jpeg", caption: "Aaauch and Jimbu!! 🤗" },
+      { type: "video", src: "video4.mp4", caption: "Guchhhhaaaaa!!!! 😤" },
+
+      // Set 5
+      { type: "image", src: "photo9.jpeg", caption: "Apsara Aali ✨" },
+      { type: "image", src: "photo10.jpeg", caption: "Tika lagao Chachu ko 🧡" },
+      { type: "video", src: "video5.mp4", caption: "Dadu and Jivu loves music 🎶" }
+    ];
+
+    // =====================================================================
+    // 2. CUTE LITTLE BABY ANIMALS (Elephant, Puppy, Cow, Pigeon SVGs)
+    // =====================================================================
+
+    const BABY_ANIMALS = [
+      {
+        name: "Baby Elephant",
+        svg: `
+          <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cute baby elephant">
+            <ellipse cx="18" cy="40" rx="14" ry="18" fill="#a8d5f7" />
+            <ellipse cx="19" cy="41" rx="8.5" ry="12" fill="#ffc4d6" />
+            <ellipse cx="62" cy="40" rx="14" ry="18" fill="#a8d5f7" />
+            <ellipse cx="61" cy="41" rx="8.5" ry="12" fill="#ffc4d6" />
+            <circle cx="40" cy="42" r="22" fill="#c3e5fd" />
+            <polygon points="34,21 40,9 46,21" fill="#ff9ebb" />
+            <circle cx="40" cy="8.5" r="2.8" fill="#ffd97d" />
+            <circle cx="31" cy="39" r="3" fill="#3d2c35" />
+            <circle cx="32" cy="38" r="1" fill="#ffffff" />
+            <circle cx="49" cy="39" r="3" fill="#3d2c35" />
+            <circle cx="50" cy="38" r="1" fill="#ffffff" />
+            <ellipse cx="26" cy="45" rx="4" ry="2.4" fill="#ff9ebb" opacity="0.7" />
+            <ellipse cx="54" cy="45" rx="4" ry="2.4" fill="#ff9ebb" opacity="0.7" />
+            <path d="M40 44 Q40 58 49 57 Q54 56 52 51" stroke="#99ccf2" stroke-width="7.5" fill="none" stroke-linecap="round" />
+            <path d="M40 44 Q40 58 49 57 Q54 56 52 51" stroke="#c3e5fd" stroke-width="4.5" fill="none" stroke-linecap="round" />
+          </svg>`
+      },
+      {
+        name: "Baby Puppy",
+        svg: `
+          <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cute baby dog">
+            <ellipse cx="18" cy="43" rx="9" ry="17" transform="rotate(14 18 43)" fill="#c98e63" />
+            <ellipse cx="62" cy="43" rx="9" ry="17" transform="rotate(-14 62 43)" fill="#c98e63" />
+            <circle cx="40" cy="42" r="22" fill="#f9dcbe" />
+            <circle cx="31" cy="39" r="7.5" fill="#d9a176" opacity="0.72" />
+            <circle cx="31" cy="39" r="3" fill="#3d2c35" />
+            <circle cx="32" cy="38" r="1" fill="#ffffff" />
+            <circle cx="49" cy="39" r="3" fill="#3d2c35" />
+            <circle cx="50" cy="38" r="1" fill="#ffffff" />
+            <ellipse cx="40" cy="48" rx="9.5" ry="7.2" fill="#fff5eb" />
+            <ellipse cx="40" cy="45" rx="4" ry="2.8" fill="#4a2c3a" />
+            <ellipse cx="40" cy="53.5" rx="2.7" ry="3.2" fill="#ff85a2" />
+            <path d="M35.5 50 Q40 53 44.5 50" stroke="#4a2c3a" stroke-width="2" fill="none" stroke-linecap="round" />
+            <ellipse cx="25" cy="47" rx="3.8" ry="2.3" fill="#ff9ebb" opacity="0.65" />
+            <ellipse cx="55" cy="47" rx="3.8" ry="2.3" fill="#ff9ebb" opacity="0.65" />
+          </svg>`
+      },
+      {
+        name: "Baby Cow",
+        svg: `
+          <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cute baby cow">
+            <ellipse cx="27" cy="21" rx="4" ry="7" transform="rotate(-20 27 21)" fill="#ffe0a3" />
+            <ellipse cx="53" cy="21" rx="4" ry="7" transform="rotate(20 53 21)" fill="#ffe0a3" />
+            <ellipse cx="17" cy="32" rx="9" ry="5.5" transform="rotate(-18 17 32)" fill="#fffdf9" stroke="#eadde2" stroke-width="1" />
+            <ellipse cx="17" cy="32" rx="5.5" ry="3" transform="rotate(-18 17 32)" fill="#ffc2d4" />
+            <ellipse cx="63" cy="32" rx="9" ry="5.5" transform="rotate(18 63 32)" fill="#fffdf9" stroke="#eadde2" stroke-width="1" />
+            <ellipse cx="63" cy="32" rx="5.5" ry="3" transform="rotate(18 63 32)" fill="#ffc2d4" />
+            <circle cx="40" cy="42" r="22" fill="#fffdf9" stroke="#efe3e7" stroke-width="1.2" />
+            <path d="M44 21 A22 22 0 0 1 60 34 Q52 38 46 32 Q42 27 44 21 Z" fill="#6b515c" />
+            <circle cx="24" cy="43" r="4.8" fill="#6b515c" opacity="0.85" />
+            <ellipse cx="40" cy="51.5" rx="15" ry="10.5" fill="#ffc4d6" />
+            <ellipse cx="34" cy="49" rx="2.2" ry="1.6" fill="#c76887" />
+            <ellipse cx="46" cy="49" rx="2.2" ry="1.6" fill="#c76887" />
+            <path d="M36 55 Q40 58.5 44 55" stroke="#9e4d69" stroke-width="2" fill="none" stroke-linecap="round" />
+            <circle cx="31" cy="36" r="3" fill="#3d2c35" />
+            <circle cx="32" cy="35" r="1" fill="#ffffff" />
+            <circle cx="49" cy="36" r="3" fill="#3d2c35" />
+            <circle cx="50" cy="35" r="1" fill="#ffffff" />
+          </svg>`
+      },
+      {
+        name: "Little Pigeon",
+        svg: `
+          <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cute little pigeon">
+            <path d="M34 61 L34 69 M34 69 L30 71 M34 69 L37 71" stroke="#f7a072" stroke-width="2.6" stroke-linecap="round" />
+            <path d="M46 61 L46 69 M46 69 L43 71 M46 69 L50 71" stroke="#f7a072" stroke-width="2.6" stroke-linecap="round" />
+            <ellipse cx="60" cy="52" rx="10" ry="5" transform="rotate(-18 60 52)" fill="#9fb3c8" />
+            <ellipse cx="41" cy="50" rx="20" ry="15.5" fill="#c7d5e2" />
+            <path d="M27 39 Q38 44 48 39" stroke="#a8e6cf" stroke-width="4.5" fill="none" stroke-linecap="round" />
+            <path d="M28 42.5 Q38 47 47 42.5" stroke="#d5b8ff" stroke-width="3.5" fill="none" stroke-linecap="round" />
+            <circle cx="36" cy="31" r="13.5" fill="#d8e3ee" />
+            <ellipse cx="46" cy="51" rx="12" ry="8" transform="rotate(-8 46 51)" fill="#aabed1" />
+            <path d="M40 48 Q46 51 52 48" stroke="#7d95ad" stroke-width="2" fill="none" stroke-linecap="round" />
+            <path d="M41 53 Q47 56 53 53" stroke="#7d95ad" stroke-width="2" fill="none" stroke-linecap="round" />
+            <polygon points="22.5,31 15,34 22.5,36.5" fill="#ffb76b" />
+            <ellipse cx="23.5" cy="31.5" rx="2.5" ry="1.8" fill="#ffffff" />
+            <circle cx="31" cy="30" r="2.8" fill="#3d2c35" />
+            <circle cx="32" cy="29" r="1" fill="#ffffff" />
+            <ellipse cx="35.5" cy="35" rx="3.5" ry="2.2" fill="#ff9ebb" opacity="0.7" />
+          </svg>`
+      }
+    ];
+
+    document.querySelectorAll("[data-parade]").forEach((parade) => {
+      BABY_ANIMALS.forEach((animal) => {
+        const buddy = document.createElement("div");
+        buddy.className = "animal-buddy";
+        buddy.title = animal.name;
+        buddy.innerHTML = animal.svg;
+        buddy.addEventListener("click", () => {
+          buddy.classList.remove("hop");
+          void buddy.offsetWidth;
+          buddy.classList.add("hop");
+          launchConfetti(30);
+        });
+        parade.appendChild(buddy);
+      });
+    });
+
+    // =====================================================================
+    // 3. PLAYFUL RUNAWAY GIFT BOX (Dodges 5 times, opens on 6th click!)
+    // =====================================================================
+
+    const bgMusic = document.getElementById("bgMusic");
+    const giftScreen = document.getElementById("giftScreen");
+    const giftSlot = document.getElementById("giftSlot");
+    const surpriseScreen = document.getElementById("surpriseScreen");
+    const openGiftBtn = document.getElementById("openGiftBtn");
+    const teaseBubble = document.getElementById("teaseBubble");
+    const tapHint = document.getElementById("tapHint");
+    const musicToggleBtn = document.getElementById("musicToggleBtn");
+    const confettiBtn = document.getElementById("confettiBtn");
+    const collageGrid = document.getElementById("collageGrid");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxCaption = document.getElementById("lightboxCaption");
+
+    bgMusic.src = AUDIO_PATH;
+
+    const MAX_DODGES = 5;
+    let dodgeCount = 0;
+
+    const TEASE_MESSAGES = [
+      { bubble: "Hehe! Catch me! 😜", hint: "Oops, it ran away! Try again! (1/5)" },
+      { bubble: "Too slow! 🙈", hint: "Haha, missed it! Catch the gift! (2/5)" },
+      { bubble: "Almost, Jivu! 🐘💨", hint: "So close! Tap it again! (3/5)" },
+      { bubble: "Wheee! 🎈", hint: "What a naughty gift box! Keep going! (4/5)" },
+      { bubble: "Okay, you win! 🎁✨", hint: "Yay! It stopped — tap now to open! 🎉" }
+    ];
+
+    function moveGiftAway() {
+      const rect = openGiftBtn.getBoundingClientRect();
+      const oldCenterX = rect.left + rect.width / 2;
+      const oldCenterY = rect.top + rect.height / 2;
+
+      // Detach onto body on the first jump so it can roam the whole screen freely
+      if (!openGiftBtn.classList.contains("dodging")) {
+        openGiftBtn.style.left = `${rect.left}px`;
+        openGiftBtn.style.top = `${rect.top}px`;
+        giftSlot.classList.add("empty");
+        document.body.appendChild(openGiftBtn);
+        openGiftBtn.classList.add("dodging");
+        void openGiftBtn.offsetWidth; // Apply starting position before animating
+      }
+
+      const btnSize = openGiftBtn.offsetWidth || 126;
+      const padX = 24;
+      const padTop = 78; // Extra room at top for the floating speech bubble
+      const padBottom = 28;
+
+      const minX = padX;
+      const maxX = Math.max(minX, window.innerWidth - btnSize - padX);
+      const minY = padTop;
+      const maxY = Math.max(minY, window.innerHeight - btnSize - padBottom);
+
+      let newX = minX;
+      let newY = minY;
+
+      // Pick a new spot noticeably far from the previous spot
+      for (let attempt = 0; attempt < 15; attempt++) {
+        const candidateX = minX + Math.random() * (maxX - minX);
+        const candidateY = minY + Math.random() * (maxY - minY);
+        const dist = Math.hypot(
+          candidateX + btnSize / 2 - oldCenterX,
+          candidateY + btnSize / 2 - oldCenterY
+        );
+        newX = candidateX;
+        newY = candidateY;
+        if (dist > 135) break;
+      }
+
+      openGiftBtn.style.left = `${newX}px`;
+      openGiftBtn.style.top = `${newY}px`;
+
+      // Tiny confetti puff where it jumped from
+      launchConfetti(18, oldCenterX, oldCenterY);
+
+      const msg = TEASE_MESSAGES[dodgeCount];
+      teaseBubble.textContent = msg.bubble;
+      teaseBubble.classList.add("show");
+      tapHint.textContent = msg.hint;
+
+      dodgeCount++;
+
+      // Highlight the gift after the 5th jump so they know it's ready to open!
+      if (dodgeCount === MAX_DODGES) {
+        openGiftBtn.classList.add("ready");
+      }
+    }
+
+    // Keep runaway gift inside the screen if device rotates or window resizes
+    function clampRunawayGift() {
+      if (!openGiftBtn.classList.contains("dodging") || giftOpened) return;
+      const btnSize = openGiftBtn.offsetWidth || 126;
+      const currentLeft = parseFloat(openGiftBtn.style.left) || 24;
+      const currentTop = parseFloat(openGiftBtn.style.top) || 78;
+      const maxX = Math.max(24, window.innerWidth - btnSize - 24);
+      const maxY = Math.max(78, window.innerHeight - btnSize - 28);
+      openGiftBtn.style.left = `${Math.min(Math.max(24, currentLeft), maxX)}px`;
+      openGiftBtn.style.top = `${Math.min(Math.max(78, currentTop), maxY)}px`;
+    }
+
+    // =====================================================================
+    // 4. AUDIO, VIDEO & COLLAGE LOGIC
+    // =====================================================================
+
+    let giftOpened = false;
+    let userManuallyPausedMusic = false;
+    let resumeTimer = null;
+    const videoElements = [];
+
+    function anyVideoPlaying() {
+      return videoElements.some((v) => !v.paused && !v.ended);
+    }
+
+    function updateMusicButton() {
+      if (anyVideoPlaying()) {
+        musicToggleBtn.textContent = "🎬 Paused for Video";
+      } else if (bgMusic.paused) {
+        musicToggleBtn.textContent = "🔇 Play Music";
+      } else {
+        musicToggleBtn.textContent = "🔊 Pause Music";
+      }
+    }
+
+    function handleVideoPlay(activeVideo) {
+      clearTimeout(resumeTimer);
+
+      videoElements.forEach((v) => {
+        if (v !== activeVideo && !v.paused) {
+          v.pause();
+        }
+      });
+
+      if (!bgMusic.paused) {
+        bgMusic.pause();
+      }
+      updateMusicButton();
+    }
+
+    function handleVideoPauseOrEnd() {
+      clearTimeout(resumeTimer);
+
+      resumeTimer = setTimeout(() => {
+        if (!anyVideoPlaying() && giftOpened && !userManuallyPausedMusic) {
+          bgMusic.play().then(updateMusicButton).catch(updateMusicButton);
+        } else {
+          updateMusicButton();
+        }
+      }, 150);
+    }
+
+    function createFallbackSVG(filename) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">
+          <rect width="400" height="500" fill="#ffe4ec"/>
+          <text x="50%" y="45%" text-anchor="middle" fill="#ec4d8a" font-family="sans-serif" font-size="44">♥️</text>
+          <text x="50%" y="56%" text-anchor="middle" fill="#7a586b" font-family="sans-serif" font-size="18">${filename}</text>
+        </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    // Build collage cards with cute pastel tape colors
+    const tilts = ["-2.2deg", "1.8deg", "-1.6deg", "2.2deg", "-1.8deg", "1.6deg"];
+    const tapeColors = [
+      "rgba(255, 179, 206, 0.72)",
+      "rgba(255, 224, 138, 0.72)",
+      "rgba(162, 210, 255, 0.72)",
+      "rgba(181, 234, 215, 0.75)",
+      "rgba(205, 180, 219, 0.72)"
+    ];
+
+    MEDIA_ITEMS.forEach((item, index) => {
+      const card = document.createElement("figure");
+      card.className = `polaroid ${item.type === "video" ? "is-video" : "is-image"}`;
+      card.style.setProperty("--tilt", tilts[index % tilts.length]);
+      card.style.setProperty("--tape", tapeColors[index % tapeColors.length]);
+      card.style.setProperty("--delay", `${index * 0.08}s`);
+
+      if (item.type === "video") {
+        const video = document.createElement("video");
+        video.src = `${item.src}#t=0.001`;
+        video.controls = true;
+        video.playsInline = true;
+        video.preload = "metadata";
+
+        video.addEventListener("play", () => handleVideoPlay(video));
+        video.addEventListener("pause", handleVideoPauseOrEnd);
+        video.addEventListener("ended", handleVideoPauseOrEnd);
+
+        videoElements.push(video);
+        card.appendChild(video);
+
+        const badge = document.createElement("span");
+        badge.className = "media-badge";
+        badge.textContent = "🎬 Video";
+        card.appendChild(badge);
+      } else {
+        const img = document.createElement("img");
+        img.src = item.src;
+        img.alt = item.caption;
+        img.loading = "lazy";
+        img.onerror = () => {
+          img.onerror = null;
+          img.src = createFallbackSVG(item.src);
+        };
+
+        card.appendChild(img);
+        card.addEventListener("click", () => {
+          lightboxImg.src = img.src;
+          lightboxCaption.textContent = item.caption;
+          lightbox.classList.add("open");
+        });
+      }
+
+      const caption = document.createElement("figcaption");
+      caption.className = "polaroid-caption";
+      caption.textContent = item.caption;
+      card.appendChild(caption);
+
+      collageGrid.appendChild(card);
+    });
+
+    lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
+
+    // Floating background baby animals, balloons & hearts
+    const heartsBg = document.getElementById("heartsBg");
+    const floatSymbols = ["🎈", "🐘", "🐶", "🐮", "🕊️", "⭐", "💖", "🌸"];
+    for (let i = 0; i < 22; i++) {
+      const span = document.createElement("span");
+      span.className = "floating-heart";
+      span.textContent = floatSymbols[i % floatSymbols.length];
+      span.style.left = `${Math.random() * 100}%`;
+      span.style.animationDuration = `${9 + Math.random() * 10}s`;
+      span.style.animationDelay = `${Math.random() * 9}s`;
+      span.style.fontSize = `${1 + Math.random() * 0.9}rem`;
+      heartsBg.appendChild(span);
+    }
+
+    // Gift button click: dodge first 5 times, open on 6th click!
+    openGiftBtn.addEventListener("click", () => {
+      if (dodgeCount < MAX_DODGES) {
+        moveGiftAway();
+        return;
+      }
+
+      giftOpened = true;
+      userManuallyPausedMusic = false;
+
+      bgMusic.play().then(updateMusicButton).catch(updateMusicButton);
+
+      launchConfetti(140);
+      giftScreen.classList.add("hide");
+      openGiftBtn.classList.add("hide");
+
+      setTimeout(() => {
+        giftScreen.style.display = "none";
+        openGiftBtn.style.display = "none";
+        surpriseScreen.classList.add("show");
+      }, 450);
+    });
+
+    // Manual music button
+    musicToggleBtn.addEventListener("click", () => {
+      if (bgMusic.paused) {
+        userManuallyPausedMusic = false;
+        videoElements.forEach((v) => {
+          if (!v.paused) v.pause();
+        });
+        bgMusic.play().then(updateMusicButton).catch(updateMusicButton);
+      } else {
+        userManuallyPausedMusic = true;
+        bgMusic.pause();
+        updateMusicButton();
+      }
+    });
+
+    confettiBtn.addEventListener("click", () => launchConfetti(120));
+
+    // Pastel confetti burst
+    const canvas = document.getElementById("confettiCanvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    let animating = false;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      clampRunawayGift();
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function launchConfetti(count = 120, originX = canvas.width / 2, originY = canvas.height / 2) {
+      const colors = ["#ff87ab", "#ffd97d", "#a2d2ff", "#b5ead7", "#cdb4db", "#ffadad"];
+      const spreadX = count > 50 ? 220 : 40;
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: originX + (Math.random() - 0.5) * spreadX,
+          y: originY,
+          vx: (Math.random() - 0.5) * 14,
+          vy: -Math.random() * 14 - 4,
+          size: 6 + Math.random() * 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          spin: (Math.random() - 0.5) * 12
+        });
+      }
+      if (!animating) {
+        animating = true;
+        animateConfetti();
+      }
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter((p) => p.y < canvas.height + 20);
+
+      particles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.32;
+        p.rotation += p.spin;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rotation * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+        ctx.restore();
+      });
+
+      if (particles.length > 0) {
+        requestAnimationFrame(animateConfetti);
+      } else {
+        animating = false;
+      }
+    }
+  </script>
+</body>
+</html>
